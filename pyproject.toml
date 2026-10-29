@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "redis2relay"
+version = "1.0.0"
+description = "Coerce & capture/relay NTLM from exposed Redis 2.x on Windows (MSOpenTech) - stdlib-only async tool"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+
+[project.scripts]
+redis2relay = "redis2relay.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["redis2relay*"]

@@ -1,0 +1,2 @@
+[console_scripts]
+redis2relay = redis2relay.cli:main
