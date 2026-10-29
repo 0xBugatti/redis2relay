@@ -146,9 +146,9 @@ async def cmd_relay(args):
     host, _, port = args.target.partition(":")
     port = int(port or 445)
 
-    tfr = 0xFE if port == 445 else 0x00  # 139 target would need NBT
-                                         # session-request first (unsupported)
-    async def factory(stream, peer):
+    tfr = 0x00 if port == 139 else 0xFE  # only 139 is NBT-framed (and would
+    # need a session-request first -- unsupported); any other port = raw TCP
+    def factory(stream, peer):
         async def run():
             tr, tw = await asyncio.open_connection(host, port)
             await smb.RelayConnection(stream, tr, tw, tfr).run()
